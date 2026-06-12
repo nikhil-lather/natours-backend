@@ -1,0 +1,143 @@
+🔹 What is Param Middleware?
+In Express, you define it using:
+
+app.param('paramName', (req, res, next, value) => {
+  // logic here
+});
+
+👉 It runs whenever that param appears in the route
+
+🔹 Simple Example
+app.param('id', (req, res, next, val) => {
+  console.log(`Tour id is: ${val}`);
+  next();
+});
+like whenever there is a route containing id this will run and the value of that id or whatever the name of the param is , will be stored in val
+
+app.get('/api/v1/tours/:id', (req, res) => {
+  res.send(`Tour ${req.params.id}`);
+});
+🔥 What happens?
+
+If you hit:
+
+GET /api/v1/tours/5
+
+👉 Output:
+
+Tour id is: 5
+Tour 5
+
+🔹 Real Use Case (VERY IMPORTANT 🚀)
+
+This is how it’s actually used in real apps (like your MERN backend):
+
+✅ Example: Fetch data once
+app.param('id', (req, res, next, id) => {
+  const tour = tours.find(el => el.id === id * 1);
+
+  if (!tour) {
+    return res.status(404).json({
+      status: 'fail',
+      message: 'Invalid ID'
+    });
+  }
+
+  req.tour = tour; // attach data to request
+  next();
+});
+
+app.get('/api/v1/tours/:id', (req, res) => {
+  res.json({
+    status: 'success',
+    data: req.tour
+  });
+});
+🔹 Why this is powerful
+
+Instead of doing this in EVERY route:
+
+const tour = tours.find(...)
+
+👉 You centralize it in one place.
+
+So:
+
+cleaner code
+reusable logic
+avoids duplication
+🔹 Key Points (Developer Notes 🧠)
+Runs only when param is present
+Runs before route handler
+Can be used for:
+validation
+database queries
+authorization checks
+You must call next() or request will hang
+🔹 Multiple Params Example
+app.param('userId', (req, res, next, id) => {
+  console.log('User ID:', id);
+  next();
+});
+
+app.param('postId', (req, res, next, id) => {
+  console.log('Post ID:', id);
+  next();
+});
+
+app.get('/users/:userId/posts/:postId', (req, res) => {
+  res.send('Done');
+});
+
+👉 Visiting:
+
+/users/10/posts/5
+
+Output:
+
+User ID: 10
+Post ID: 5
+🔹 Important Interview Point ⚠️
+
+👉 app.param() is NOT route-specific
+
+It applies to all routes that contain that param
+
+🔹 Router-level Param Middleware
+
+If you're using Express Router:
+
+const router = express.Router();
+
+router.param('id', (req, res, next, id) => {
+  console.log(id);
+  next();
+});
+
+👉 This applies only to that router
+
+🔹 When NOT to use it
+
+Avoid param middleware if:
+
+logic is too specific to one route
+heavy DB queries not needed everywhere
+🔹 Real MERN Pattern (Important for you 👇)
+
+In real backend apps:
+
+router.param('userId', getUserById);
+router.param('postId', getPostById);
+
+👉 Controllers:
+
+exports.getUserById = (req, res, next, id) => {
+  // fetch user
+  req.user = user;
+  next();
+};
+✅ Final Mental Model
+
+Think of param middleware like:
+
+👉 “Whenever this param appears → run this logic first”

@@ -1,0 +1,148 @@
+🚀 What are Modules in Node.js?
+👉 A module = a reusable piece of code (file)
+Instead of writing everything in one file:
+You split code into multiple files
+Each file = module
+
+👉 This is exactly how frameworks like Express.js are used
+
+🔥 Types of Modules in Node.js
+1. Core Modules (Built-in)
+👉 Already available in Node.js
+Examples:
+fs → file system
+http → server
+path → file paths
+os → system info
+how to use these
+const fs = require('fs');
+📌 No need to install anything
+
+2. Local Modules (Your Own Files)
+👉 Modules you create
+Example:
+math.js
+const add = (a, b) => a + b;
+module.exports = add;
+
+app.js
+const add = require('./math');
+console.log(add(2, 3));
+
+3. Third-party Modules
+👉 Installed using npm
+Examples:
+express , mongoose , lodash
+
+npm install express
+const express = require('express');
+
+export/import
+Node.js has two module systems:
+CommonJS (older, most tutorials use this)
+ES Modules (modern JavaScript)
+
+CommonJS
+This is Node's traditional module system.
+
+Export Single Value
+
+math.js
+const add = (a, b) => a + b;
+module.exports = add;
+
+import single value
+app.js
+const add = require("./math");
+console.log(add(2, 3));
+
+Export multiple values ;
+
+math.js
+const add = (a, b) => a + b;
+const subtract = (a, b) => a - b;
+
+module.exports = {
+  add,
+  subtract,
+};
+
+app.js
+const math = require("./math");
+
+console.log(math.add(5, 3));
+console.log(math.subtract(5, 3));
+
+4. Destructuring Import
+
+const { add, subtract } = require("./math");
+
+add(5, 3);
+subtract(5, 3);
+
+5. Export Directly
+
+math.js
+module.exports.add = (a, b) => a + b;
+module.exports.subtract = (a, b) => a - b;
+
+8. ES Modules (Modern Syntax)
+
+Modern JavaScript uses:
+import
+export
+
+To use them in Node:
+package.json
+{
+  "type": "module"
+}
+
+or use:
+file.mjs
+
+9. Named Export
+
+math.js
+export const add = (a, b) => a + b;
+export const subtract = (a, b) => a - b;
+
+app.js
+import { add, subtract } from "./math.js";
+console.log(add(5, 3));
+
+10. Default Export
+math.js
+export default function add(a, b) {
+  return a + b;
+}
+
+app.js
+import add from "./math.js";
+
+No curly braces needed.
+
+11. Named vs Default
+Named Export
+export const add = () => {};
+
+Import:
+
+import { add } from "./math.js";
+
+Must use exact name.
+
+Default Export
+export default add;
+
+Import:
+
+import anything from "./math.js";
+
+These all work:
+
+import add from "./math.js";
+import sum from "./math.js";
+import xyz from "./math.js";
+
+because default export has no required name.

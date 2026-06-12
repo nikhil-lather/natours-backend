@@ -1,0 +1,11 @@
+{
+  "name": "my-first-package",
+  "version": "1.0.0",
+  "description": "learning-node",
+  "main": "notes.js",
+  "scripts": {
+    "start": "nodemon notes.js"
+  },
+  "author": "nikhil-lather",
+  "license": "ISC"
+}
